@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { Eye, FilePenLine, Home, Plus, Search } from "lucide-react";
+import { ArchivePropertyButton } from "@/components/admin/archive-property-button";
+import { getPropertyLookups, listAdminProperties, type PropertyFilters } from "@/lib/admin-properties";
+
+export const metadata = { title:"Meus imóveis — Administração", robots:{index:false,follow:false} };
+const labels:Record<string,string>={draft:"Rascunho",review:"Em revisão",published:"Publicado",archived:"Arquivado",available:"Disponível",reserved:"Reservado",sold:"Vendido",unavailable:"Indisponível",on_request:"Sob consulta"};
+const money=(value:number|null)=>value==null?"Sob consulta":new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(value);
+const urlWith=(params:PropertyFilters,page:number)=>{const p=new URLSearchParams();Object.entries(params).forEach(([k,v])=>{const one=Array.isArray(v)?v[0]:v;if(one&&k!=="page")p.set(k,one)});p.set("page",String(page));return `?${p}`};
+
+export default async function AdminPropertiesPage({searchParams}:{searchParams:Promise<PropertyFilters>}) {
+  const params=await searchParams; const [result,lookups]=await Promise.all([listAdminProperties(params),getPropertyLookups()]);
+  return <main className="admin-main"><header className="admin-page-heading"><div><p className="eyebrow">Gerenciamento imobiliário</p><h1>Meus imóveis</h1><p>{result.total} {result.total===1?"imóvel cadastrado":"imóveis cadastrados"} no Supabase.</p></div><Link className="admin-primary-button" href="/admin/imoveis/novo"><Plus/>Novo imóvel</Link></header>
+    <form className="admin-property-filters"><label className="admin-search-field"><Search/><input name="q" defaultValue={params.q as string} placeholder="Título, código, bairro ou cidade"/></label>
+      <select name="type" defaultValue={params.type as string}><option value="">Todos os tipos</option>{lookups.types.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select>
+      <select name="purpose" defaultValue={params.purpose as string}><option value="">Venda e locação</option><option value="sale">Venda</option><option value="rent">Locação</option></select>
+      <select name="source" defaultValue={params.source as string}><option value="">Todas as origens</option>{lookups.sources.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select>
+      <select name="availability" defaultValue={params.availability as string}><option value="">Disponibilidade</option>{["available","reserved","sold","unavailable","on_request"].map(v=><option key={v} value={v}>{labels[v]}</option>)}</select>
+      <select name="status" defaultValue={params.status as string}><option value="">Publicação</option>{["draft","review","published","archived"].map(v=><option key={v} value={v}>{labels[v]}</option>)}</select>
+      <select name="sort" defaultValue={(params.sort as string)||"updated_desc"}><option value="updated_desc">Atualizados recentemente</option><option value="updated_asc">Atualizados primeiro</option><option value="price_asc">Menor valor</option><option value="price_desc">Maior valor</option><option value="title_asc">Título A–Z</option></select><button>Filtrar</button><Link href="/admin/imoveis">Limpar</Link>
+    </form>
+    {result.items.length?<><div className="admin-property-table-wrap"><table className="admin-property-table"><thead><tr><th>Imóvel</th><th>Localização</th><th>Valor</th><th>Origem</th><th>Status</th><th>Atualização</th><th>Ações</th></tr></thead><tbody>{result.items.map(item=><tr key={item.id}><td><strong>{item.title}</strong><span>{item.reference_code} · {item.property_type_name}</span></td><td>{[item.neighborhood,item.city].filter(Boolean).join(", ")||"Não informada"}</td><td>{money(item.price)}</td><td>{item.source_name}</td><td><span className="admin-status-pill" data-status={item.publication_status}>{labels[item.publication_status]??item.publication_status}</span><small>{labels[item.availability]??item.availability}</small></td><td>{new Intl.DateTimeFormat("pt-BR").format(new Date(item.updated_at))}</td><td><div className="admin-table-actions"><Link href={`/admin/imoveis/${item.id}/editar`} title="Editar"><FilePenLine/></Link><Link href={`/admin/imoveis/${item.id}/visualizar`} title="Visualizar"><Eye/></Link><ArchivePropertyButton id={item.id}/></div></td></tr>)}</tbody></table></div><nav className="admin-pagination" aria-label="Paginação"><Link aria-disabled={result.page<=1} href={urlWith(params,result.page-1)}>Anterior</Link><span>Página {result.page} de {result.pages}</span><Link aria-disabled={result.page>=result.pages} href={urlWith(params,result.page+1)}>Próxima</Link></nav></>:<section className="admin-empty admin-list-empty"><Home/><strong>Nenhum imóvel encontrado</strong><p>Ajuste os filtros ou cadastre o primeiro imóvel real.</p><Link className="admin-primary-button" href="/admin/imoveis/novo"><Plus/>Novo imóvel</Link></section>}
+  </main>;
+}

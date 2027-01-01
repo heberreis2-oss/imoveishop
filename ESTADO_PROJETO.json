@@ -1,0 +1,368 @@
+{
+  "projeto": "Heber Reis Imóveis",
+  "faseAtual": 7,
+  "nomeFase": "Publicação",
+  "status": "fase_07_publicada_estabilizada_com_cache_cloudflare",
+  "ultimaAtualizacao": "2026-12-19",
+  "tarefasConcluidas": [
+    "Fase 02 aprovada no checkpoint a980dcc",
+    "Dependências @supabase/supabase-js e @supabase/ssr instaladas",
+    "Ambiente local protegido e .env.example sem credenciais reais",
+    "Modelagem relacional para imóveis, empreendimentos, unidades e mídia",
+    "Migração SQL versionada com índices, restrições, RLS e Storage",
+    "Seed demonstrativo opcional e separado, sempre em rascunho",
+    "SupabasePropertyRepository compatível com PropertyRepository",
+    "Seleção explícita entre fonte local e Supabase",
+    "Estados de banco vazio, falha e campos opcionais tratados",
+    "ISR de cinco minutos preparado para atualização sem recompilação",
+    "Testes SQL de integração e segurança preparados",
+    "Revisão pré-migração com bloqueio público de imóveis e empreendimentos demonstrativos",
+    "Visibilidade individual de plantas e unidades e proteção de vínculos privados",
+    "Leitura pública seletiva de site_settings e políticas de Storage qualificadas",
+    "Migração inicial atômica e testes de RLS com tentativas de escrita",
+    "Projeto local vinculado ao Supabase remoto ahcvqxrlpiudpnjbvryp",
+    "Migração 202612080001 aplicada manualmente e reconciliada no histórico remoto",
+    "Permissões efetivas de anon e authenticated validadas sem escrita",
+    "Três buckets privados, Storage e ausência de fixtures residuais validados",
+    "Security Advisor e lint remoto do esquema sem problemas",
+    "SupabasePropertyRepository validado com catálogo remoto vazio, filtros, 404 e erro controlado",
+    "PROPERTY_DATA_SOURCE configurado como supabase somente no ambiente local ignorado",
+    "Lint, TypeScript e build local aprovados",
+    "Login administrativo preparado em /admin/login sem cadastro público",
+    "Proxy Next.js 16 preparado para renovação segura da sessão Supabase",
+    "Proteção administrativa validada novamente no servidor",
+    "Migração incremental 202612080002 preparada com lista fechada de administradores",
+    "Políticas administrativas de RLS e Storage preparadas sem alterar o acesso público",
+    "Testes SQL da autorização administrativa preparados",
+    "Migração incremental 202612080002 aplicada isoladamente e validada no Supabase remoto",
+    "Administrador autorizado vinculado explicitamente sem cadastro público ou autoelevação",
+    "Callback de convite e definição segura de senha implementados",
+    "URL de callback local configurada no Supabase Auth",
+    "Chave admin_setup_temporario revogada e chave default preservada",
+    "Regressão da Fase 03, lint remoto, lint, TypeScript e build aprovados; Security Advisor revisado",
+    "Dashboard administrativo responsivo implementado com menu lateral recolhível",
+    "Indicadores de imóveis e empreendimentos consultados diretamente no Supabase com RLS",
+    "Estados de carregamento, banco vazio e erro implementados",
+    "Rotas dos módulos futuros preparadas sem antecipar operações CRUD",
+    "Navegação administrativa e proteção anônima validadas",
+    "Esquema existente analisado e modelo canônico preservado para a arquitetura multifonte",
+    "Migração incremental 202612080003 preparada localmente sem aplicação remota",
+    "Contrato genérico de adaptadores preparado sem integração efetiva com fornecedores",
+    "Controles de identidade externa, duplicidade, sincronização, indisponibilidade e sobrescritas manuais preparados",
+    "Testes SQL de isolamento administrativo da arquitetura multifonte preparados",
+    "Migração 202612080003 aplicada isoladamente no projeto remoto correto",
+    "Testes multifonte, administrativos e regressão da Fase 03 aprovados remotamente",
+    "Fonte manual, referências e ausência de registros de teste residuais confirmadas",
+    "Lint remoto sem erros e Security Advisor revisado após a arquitetura multifonte",
+    "Lint, TypeScript e build aprovados após a aplicação remota",
+    "Listagem administrativa de imóveis preparada com pesquisa, filtros, ordenação e paginação",
+    "Formulário responsivo em seis etapas preparado com validação contextual e aviso de alterações não salvas",
+    "Cadastro, edição, rascunho, pré-visualização protegida e arquivamento lógico implementados localmente",
+    "Salvamento atômico SECURITY INVOKER preparado com autorização administrativa explícita",
+    "Endereço estruturado privado separado dos dados públicos de localização",
+    "Migração incremental 202612080004 e testes de segurança preparados sem aplicação remota",
+    "Lint, TypeScript, build e dry-run exclusivo da migração 004 aprovados",
+    "Migração 202612080004 aplicada isoladamente no projeto Supabase correto",
+    "Criação, edição, consulta filtrada, arquivamento e privacidade validados remotamente",
+    "Regressões multifonte, administrativas e públicas aprovadas após a migração 004",
+    "Ausência de imóveis, localizações, categorias e arquivos temporários confirmada",
+    "Lint remoto sem erros bloqueantes e Security Advisor revisado",
+    "Lint, TypeScript e build finais aprovados",
+    "Fluxo unificado de CEP, número e Localizar integrado ao ViaCEP, Geoapify e Leaflet sem confirmação adicional",
+    "Coordenadas privadas e projeção pública condicionada validadas pela migração 005 e testes SQL transacionais",
+    "Rate limiting persistente de 10 consultas por minuto e 100 por dia validado pela migração 006",
+    "Rota administrativa de geocodificação coberta por testes de autenticação, autorização, validação, limites e resultados aproximados",
+    "Atribuições e avisos de serviços externos documentados para Geoapify e OpenStreetMap",
+    "Imóvel temporário Casa, referência 01, identificado sem exclusão como 9bbf009f-95cc-4103-a9d6-d52aed4b6fa4",
+    "Cronograma oficial alterado: etapas 4.3.3, 4.3.4 e integração DWV adiadas, preservando a arquitetura multifonte",
+    "Gestão administrativa de fotografias e plantas implementada com upload múltiplo, progresso, repetição, capa, ordem, substituição, exclusão e ampliação",
+    "Validação real e otimização de imagens no servidor implementadas com remoção de EXIF e GPS por recodificação",
+    "Vídeos do YouTube e tours de provedores autorizados implementados como links externos seguros",
+    "Galeria pública preparada com capa, miniaturas, lightbox, gestos, plantas separadas, incorporações seguras e fallback sem fotografia",
+    "Migração 007 aplicada e validada somente no Supabase local",
+    "Migração 007 aplicada exclusivamente no projeto remoto heber-reis-imoveis ahcvqxrlpiudpnjbvryp após dry-run",
+    "Histórico remoto alinhado de 001 a 007 e lint remoto sem novos erros",
+    "RLS e políticas do Storage confirmadas para administradores, rascunhos, publicação e autorização individual de mídia",
+    "URLs públicas assinadas e cache reduzidos para cinco minutos, limitando acesso residual após despublicação",
+    "Bug funcional de miniaturas corrigido com autorização restrita do host assinado do Supabase no next/image",
+    "Formulário aninhado de vídeos removido para preservar hidratação e dados do cadastro principal",
+    "Auditoria pós-falha confirmou sete caminhos pareados entre property_media e Storage, sem órfãos ou duplicações inesperadas"
+    ,"Gestão administrativa de fotografias e plantas da etapa 4.4 aprovada manualmente pelo proprietário"
+    ,"Etapa 4.3.5 implementada com revisão completa, persistência da etapa, pré-visualização protegida e ações explícitas de publicação"
+    ,"Novas plantas com comparação automática entre PNG otimizado e WebP sem perdas, preservando arquivos existentes"
+    ,"Ajustes finais da etapa 4.3.5 implementados após validação visual manual"
+    ,"Revisão administrativa refinada com hierarquia de ações, responsividade, concordância e contagem de mídias autorizadas"
+    ,"Pré-visualização e página pública refinadas com disponibilidade traduzida, quantidades positivas, área total, galeria completa e mapa autorizado"
+    ,"Visualizador reutilizável de plantas implementado com tela cheia, zoom, movimentação, gestos e fechamento por ESC"
+    ,"Testes automatizados de apresentação adicionados sem migrações ou alterações remotas"
+    ,"Causa raiz do rodapé administrativo corrigida com isolamento do seletor público site-footer"
+    ,"Rodapé administrativo validado visualmente no navegador em desktop, tablet e celular"
+    ,"Fluxo de publicação corrigido com validação visível, estado de carregamento e confirmação pós-RPC do status persistido"
+    ,"Publicação e despublicação invalidam imediatamente o catálogo e atualizam o status administrativo confirmado pelo banco"
+    ,"Filtros públicos de cidade e bairro passam a usar somente localidades dos imóveis publicados"
+    ,"Regressão automatizada do fluxo de intenção e direcionamento de erros adicionada sem migração ou alteração remota"
+    ,"Publicação e despublicação da etapa 4.3.5 validadas manualmente pelo proprietário"
+    ,"Imóvel Casa, referência 01, confirmado novamente como rascunho com dados, 5 fotografias, 1 planta, capa e autorizações preservados"
+    ,"Ausência do imóvel Casa, referência 01, confirmada no catálogo público após despublicação"
+    ,"Etapa 4.3.5 encerrada sem exclusão do imóvel temporário, alteração de RLS ou avanço antecipado para a etapa 4.5"
+    ,"Auditoria integrada da etapa 4.5 concluída sobre autenticação, imóveis, geolocalização, mídias, catálogo, cache, responsividade e segurança"
+    ,"Definição de senha endurecida para exigir autorização administrativa ativa também na página e na Server Action"
+    ,"Mutações de mídia e arquivamento passam a invalidar imediatamente catálogo e páginas públicas de detalhe"
+    ,"Acessibilidade e tratamento de erros da gestão de mídia reforçados com teclado, ESC, bloqueio de rolagem e mensagens controladas"
+    ,"Validação visual real aprovada em desktop, largura intermediária e viewport móvel de 400 px"
+    ,"Imóvel Casa, referência 01, reconfirmado em rascunho com 5 fotografias, 1 planta, autorizações e capa preservadas, sem qualquer mutação"
+    ,"Catálogo público reconfirmado vazio e filtros de cidade e bairro derivados exclusivamente de imóveis publicados"
+    ,"Testes, TypeScript, ESLint, build, auditorias npm e verificações de segurança aprovados na etapa 4.5"
+    ,"Fase 04 encerrada tecnicamente no checkpoint local 6eb6336, com push ainda não autorizado"
+    ,"Fase 5.1-C iniciada exclusivamente para planejamento local da integração de leads com o CRM externo"
+    ,"Auditoria recebida do CRM documentada sem novo acesso remoto, reprodução de credenciais ou alteração de produção"
+    ,"Contrato canônico v1 proposto com versionamento, idempotência, respostas controladas e minimização de dados"
+    ,"Autenticação server-to-server planejada com segredo dedicado, assinatura, prevenção de replay e rotação coordenada"
+    ,"Normalização de contato, prevenção de spam, leads recorrentes e registro de novos interesses planejados sem presumir o esquema real"
+    ,"Planos de backup, reversão, rotação prioritária e testes locais com serviços simulados documentados"
+    ,"Fase 5.1-D especificada localmente sem acesso ao backup, dados pessoais, CRM remoto ou credenciais"
+    ,"Contrato v1 fechado no nível de protocolo com HMAC SHA-256, proteção contra replay, idempotência e respostas controladas"
+    ,"Normalização E.164, recorrência, origem, imóvel, histórico, spam, rate limiting, retry e prevenção de notificações duplicadas especificados"
+    ,"Backup PostgreSQL e restauração Docker isolada registrados conforme evidências confirmadas pelo responsável"
+    ,"Checklist de segurança, implantação reversível, rollback, rotação e critérios objetivos de aprovação documentados"
+    ,"Fase 5.2-A implementada exclusivamente em ambiente local com dados fictícios e sem dependências novas"
+    ,"Contrato tipado, validação fechada, HMAC SHA-256, replay, E.164, idempotência, recorrência e conflito de identidade implementados"
+    ,"Rate limiting, honeypot, tempo mínimo, timeout, retry, logs seguros e feature flag desligada implementados"
+    ,"Adaptador HTTP, resolvedor server-side de imóvel, repositórios simulados e estrutura local da futura Edge Function implementados"
+    ,"Testes isolados cobrem autenticação, falhas, duplicidade, recorrência, conflito, notificações e ausência de PII em logs"
+    ,"Fase 5.2-B mapeou colunas, defaults, constraints, índices e RLS das tabelas reais por CSVs estruturais autorizados"
+    ,"Trigger telegram-alert resumido como AFTER INSERT por linha sem reproduzir argumentos ou credenciais sensíveis"
+    ,"Adaptador local compatível criado somente para campos estruturalmente confirmados"
+    ,"Propostas de nonce, idempotência, identidade e interesses criadas fora de supabase/migrations e não aplicadas"
+    ,"Checklist de produção e desenho de identidade de mínimo privilégio documentados sem alteração remota"
+    ,"Fase 5.2-C implementou persistência local de nonces, idempotência, identidades, interesses e decisões de notificação"
+    ,"Função transacional validada para novo lead, recorrência, conflito, replay e rollback sem modificar campos administrativos"
+    ,"Concorrência real em PostgreSQL descartável produziu um único lead, uma notificação sintética e replay idempotente"
+    ,"RLS de mínimo privilégio corrigida e validada com owner dedicado, writer sem acesso direto e funções restritas"
+    ,"Adaptadores RPC tipados e testes sintéticos concluídos sem acesso remoto, credenciais, deploy ou notificações reais"
+    ,"Fase 5.3 identificou CTAs comerciais existentes e preservou integralmente os canais de WhatsApp"
+    ,"Formulário comercial reutilizável conectado à página inicial e às páginas públicas de imóveis"
+    ,"Endpoint server-side implementado com mesma origem, validação fechada, consentimento, honeypot e feature flag"
+    ,"Resolvedor recompõe no servidor ID, referência e URL exclusivamente a partir de imóveis publicados"
+    ,"Página, finalidade e cinco parâmetros UTM preservados sem criar colunas ou banco de leads paralelo"
+    ,"Fluxo completo validado com HMAC, idempotência, Edge Function e CRM simulados usando somente dados fictícios"
+    ,"Fase 5.4 separou localmente a confirmação do lead dos estados de entrega da notificação"
+    ,"Outbox simulada implementada com unicidade, timeout, retry exponencial, estado final e reconciliação"
+    ,"Novos leads geram um evento; replays e leads recorrentes não geram alertas adicionais"
+    ,"Fluxo formulário, API, Edge Function, CRM e Telegram simulado validado apenas com dados fictícios"
+    ,"Compatibilidade estrutural do telegram-alert documentada sem reproduzir credenciais ou alterar o trigger"
+    ,"Plano de rotação, checklist de validação real e proposta não aplicada de rastreabilidade documentados"
+    ,"Fase 5.5 validou rastreamento comercial, segurança, integridade e experiência exclusivamente em ambiente local"
+    ,"Fase 5.6 consolidou testes finais, roteiro operacional, aprovações, bloqueios e rollback para transição controlada"
+    ,"Concorrência PostgreSQL real em container descartável retornou created e replayed com um lead, um interesse e uma notificação sintética"
+    ,"Responsividade comercial revisada em navegador e contenção de largura intrínseca reforçada sem alterar funcionalidades"
+    ,"Outbox local mantida estritamente como simulador; trigger e hyper-api existentes permanecem o único caminho candidato de produção"
+    ,"Edge Function app_69cc5d8d80_receive_lead implantada com autorização explícita no projeto CRM lwqjdxvzxollwkcqmbjc"
+    ,"Deploy remoto validado na versão 26 com status ACTIVE e verify_jwt=false preservado em relação à versão 25"
+    ,"Identidade textual do candidato local da hyper-api corrigida para Heber Reis Imóveis e dois testes específicos aprovados"
+    ,"Hyper-api preparada para diferenciar notificações pela origem server-side heber-reis-imoveis sem criar CRM, bot ou trigger adicionais"
+    ,"Formato original das notificações das demais origens preservado e mensagem Heber Reis limitada aos campos realmente presentes no payload"
+    ,"Vinte e dois testes direcionados aprovados para origem server-side, contrato CRM e diferenciação da hyper-api"
+    ,"Hyper-api implantada com autorização explícita no projeto CRM e validada como ACTIVE na versão 11"
+    ,"Configuração verify_jwt=true da hyper-api preservada em relação à versão 10"
+    ,"TELEGRAM_BOT_TOKEN rotacionado no BotFather e novo valor configurado nos secrets do CRM"
+    ,"TELEGRAM_CHAT_ID configurado nos secrets do CRM"
+    ,"Teste real controlado do Telegram preparado localmente com dados fictícios, sem execução"
+    ,"Teste real controlado da hyper-api concluído em 13/12/2026 às 09:50 com uma única notificação fictícia"
+    ,"Notificação Heber Reis recebida no bot original com identificação e todos os campos corretamente apresentados"
+    ,"Erro HTTP 404 resolvido pela correção do TELEGRAM_BOT_TOKEN com prefixo numérico e dois-pontos, sem registrar o valor"
+    ,"Substituição versionada da credencial privilegiada do trigger preparada localmente em duas etapas com HMAC, rollback e corte final sem JWT"
+    ,"Propostas SQL 004 e 005 validadas com aplicação, rollback e reinserção sintética em PostgreSQL 17 descartável"
+    ,"Hyper-api preparada localmente para HMAC SHA-256 obrigatório com janela de cinco minutos e cinco testes específicos aprovados"
+    ,"Hyper-api implantada no projeto CRM na versão 15, status ACTIVE, preservando verify_jwt=true em relação à versão 14"
+    ,"Secrets HMAC cadastrados no Vault e Edge Functions com HYPER_API_REQUIRE_HMAC=false"
+    ,"SQL 004 reconfirmado como compatível com os headers HMAC, nonce e RPC da hyper-api versão 15"
+    ,"Teste controlado corrigido para INSERT e DELETE separados na mesma transação com UUID fictício exclusivo"
+    ,"SQL 004 aplicado com sucesso em produção com telegram-alert ativo e telegram-alert-legacy desativado"
+    ,"HMAC, timestamp e nonce validados em produção com um nonce total, um recente, zero leads fictícios e uma notificação Telegram"
+    ,"Transição para HMAC obrigatório, verify_jwt=false e SQL 005 preparada localmente com teste unsigned e rollback"
+    ,"SQL 005 aplicado com sucesso em produção, HMAC obrigatório e verify_jwt=false"
+    ,"Requisições sem assinatura rejeitadas com HTTP 401 e novo trigger independente de JWT"
+    ,"Validação final registrou dois nonces totais, um recente, zero leads fictícios e uma notificação Telegram"
+    ,"SQL 007 validado em produção com notificação Vellance no formato original, três nonces totais, um recente e zero leads fictícios"
+    ,"SQL 008 aplicado em produção; somente o trigger telegram-alert permanece ativo"
+    ,"Secret API Key gptmaker_receiver criada no projeto CRM"
+    ,"Migração local de app_69cc5d8d80_receive_lead preparada para SUPABASE_SECRET_KEYS['gptmaker_receiver'], sem fallback para chave legada"
+    ,"Deploy exclusivo e teste controlado do receptor GPTMaker preparados localmente, sem execução remota"
+    ,"Etapa de segurança do CRM concluída com chaves legadas anon e service_role desativadas e assinatura HS256 revogada"
+    ,"Credencial service_role antiga rejeitada com HTTP 401 como apikey e como Bearer JWT"
+    ,"CRM Atoms, Vellance, Vellance Core, GPTMaker, Webhook Leads e Telegram testados com sucesso após a revogação"
+    ,"Registros fictícios dos testes de segurança excluídos"
+    ,"Proposta SQL 202612110001 da integração Heber Reis aplicada no CRM sem erros"
+    ,"Consulta somente leitura 013 preparada e validada em PostgreSQL 17 para confirmar objetos, ownership, RLS e permissões"
+    ,"Runtime, configuração de credenciais e deploy da Edge Function heber_reis_receive_lead preparados localmente"
+    ,"Edge Function heber_reis_receive_lead implantada com role dedicada de mínimo privilégio e dependência PostgreSQL incorporada ao bundle Deno"
+    ,"Teste integrado em produção confirmou lead no CRM, notificação Heber Reis Imóveis no Telegram e limpeza integral pelo SQL 015"
+    ,"Ativação local da integração autorizada com CRM_INTEGRATION_ENABLED=true e secrets exclusivamente server-side"
+    ,"Formulário real validado com novo lead e novo interesse de cliente recorrente"
+    ,"CRM confirmou cadastro único, preservação de mensagens, imóvel, finalidade e histórico de atividades"
+    ,"Telegram confirmou notificações distintas de novo lead e novo interesse sem regressão da Vellance"
+    ,"Fase 05 concluída e etapa final de publicação iniciada"
+    ,"Dois leads fictícios finais removidos e imóvel de teste mantido despublicado como rascunho por autorização do proprietário"
+    ,"Worker independente heber-reis-imoveis preparado com OpenNext sem alterar a Vellance"
+    ,"Preview local validou página inicial, catálogo, login, redirecionamento administrativo, leitura pública do Supabase, proteção do endpoint CRM e next/image"
+    ,"Dry-run do Wrangler aprovado localmente com 1,73 MiB compactado, sem deploy ou publicação"
+    ,"Testes automatizados, ESLint, TypeScript, build Next.js e build OpenNext aprovados"
+    ,"Incompatibilidade do sharp nativo identificada na rota administrativa de upload no runtime Workers"
+    ,"Sharp removido do fluxo de upload e substituído por recodificação Canvas gratuita no navegador"
+    ,"Fotografias preservadas em WebP qualidade 84 até 1920 px e plantas em PNG até 3000 px"
+    ,"Servidor valida formato canônico, assinatura, estrutura, dimensões, pixels e ausência de EXIF, GPS, XMP, ICC e chunks textuais antes do Storage"
+    ,"Rota de mídia validada no Workerd com HTTP 405 e proteção anônima HTTP 401, sem erro de carregamento"
+    ,"Upload e download validados em bucket temporário do Supabase local isolado, removido ao final"
+    ,"Upload múltiplo, ordem, capa, substituição, exclusão, visibilidade, autenticação e integração Supabase Storage preservados"
+    ,"Bateria final aprovada com 59 testes, ESLint, TypeScript e build OpenNext"
+    ,"Correção do sanitizador WebP publicada exclusivamente no Worker heber-reis-imoveis"
+    ,"Versão Cloudflare 7b1e81d2-920a-444f-96aa-33c84327e3b2 confirmada com 100% do tráfego e endereço workers.dev respondendo HTTP 200"
+    ,"Fase 06 autorizada e concluída localmente sem repetir auditorias ou testes já aprovados"
+    ,"Inspeção externa da versão publicada confirmou HTTPS, Cloudflare e cache ISR, além da ausência dos novos headers defensivos antes do próximo deploy"
+    ,"CSP, HSTS, nosniff, anti-embedding, Referrer-Policy, Permissions-Policy e remoção de X-Powered-By preparados"
+    ,"Canonical corrigido para o endereço workers.dev atual, sem configurar domínio personalizado"
+    ,"Robots e sitemap preparados com bloqueio de admin e APIs e inclusão exclusiva de imóveis reais publicados"
+    ,"Open Graph, Twitter e imagem social própria preparados com a identidade Heber Reis Imóveis"
+    ,"Dados estruturados RealEstateAgent e Product/Offer em BRL preparados sem endereço privado e sem demonstrações"
+    ,"Observabilidade Cloudflare gratuita explicitada com logs de invocação, persistência, source maps e query strings removidas"
+    ,"Sessenta testes existentes, ESLint, TypeScript, build Next.js, build OpenNext e dry-run Cloudflare aprovados"
+    ,"Pacote Cloudflare validado com 2,47 MiB gzip e nenhuma dependência nova"
+    ,"Checkpoint Git 428865d da Fase 06 sincronizado com o repositório privado"
+    ,"Fase 06 publicada exclusivamente no Worker heber-reis-imoveis"
+    ,"Versão Cloudflare 63ceb344-6761-4506-b571-dba225db37f2 confirmada como ativa"
+    ,"Headers CSP, HSTS, nosniff, DENY, Referrer-Policy e Permissions-Policy validados externamente"
+    ,"Login administrativo respondeu HTTP 200 e /admin preservou redirecionamento anônimo HTTP 307"
+    ,"Robots, sitemap, canonicals, Open Graph, Twitter, imagem social PNG e JSON-LD validados externamente"
+    ,"Rotas públicas e administrativas verificadas sem respostas 5xx"
+    ,"Observabilidade confirmada somente com Workers Logs nativo, sem Logpush, traces ou destino pago"
+    ,"Franquia gratuita vigente de observabilidade registrada como 500 MB de ingestão diária por conta"
+  ],
+  "pendencias": [
+    "Proteção HaveIBeenPwned indisponível no plano Supabase atual; nenhum upgrade pago autorizado",
+    "Imóvel temporário Casa, referência 01, preservado até autorização explícita para exclusão",
+    "Lint remoto mantém aviso não bloqueante e preexistente de cast text para uuid em admin_save_manual_property",
+    "Reavaliar políticas, privacidade e capacidade dos serviços Geoapify e OpenStreetMap antes da publicação em produção",
+    "Executar validação pública específica de vídeos do YouTube e tours Matterport",
+    "Reavaliar os limites reais do plano gratuito do Supabase antes da publicação; nenhum upgrade foi autorizado"
+    ,"Autorizar o push do checkpoint local de encerramento da Fase 04"
+    ,"Observar a asserção UV_HANDLE_CLOSING emitida pelo Node no encerramento do build Windows, apesar do código de saída zero e build concluído"
+    ,"Confirmar esquema, constraints, RLS, grants, trigger, payloads e código sem segredos do CRM"
+    ,"Definir regras de negócio para contatos recorrentes, consentimento, retenção e direitos LGPD"
+    ,"Confirmar recursos reais de backup e restauração disponíveis no plano do CRM"
+    ,"Aprovar a especificação técnica 5.1-D antes de qualquer implementação"
+    ,"Concluir o mapeamento físico usando apenas exports estruturais sanitizados, sem acessar dados pessoais"
+    ,"Definir privilégio mínimo, persistência de nonce e idempotência e comportamento transacional do trigger existente"
+    ,"Comprovar recuperação operacional de Auth, Storage, Functions, secrets e integrações externas em ambiente autorizado"
+    ,"Conectar o resolvedor real de imóvel publicado e o formulário somente após aprovação da próxima subetapa"
+    ,"Substituir repositórios em memória por persistência transacional após confirmação do esquema e autorização de migration"
+    ,"Confirmar taxonomia de histórico, semântica de resumo e observações, atribuição de corretor e atualização de updated_at"
+    ,"Escolher identidade técnica, ownership e grants da futura função transacional"
+    ,"Confirmar comportamento de falha e retry do trigger HTTP e decisão de alerta para recorrência"
+    ,"Validar concorrência com outros canais de entrada no CRM real em ambiente autorizado não produtivo"
+    ,"Aprovar policies nominadas, roles, janela de retenção, limpeza e taxonomia definitiva do histórico"
+    ,"Aprovar administrativamente o texto definitivo de privacidade e consentimento comercial"
+    ,"Validar formulários com o catálogo Supabase e o CRM somente em ambiente remoto autorizado"
+    ,"Confirmar no código autorizado da hyper-api o payload, resposta HTTP, timeout, retry e tratamento de erro"
+    ,"Confirmar se imóvel, referência, finalidade e mensagem podem ser consultados pelo mecanismo existente"
+    ,"Definir binding suportado para a Edge Function assumir privilégio mínimo sem service_role genérica e confirmar o schema RPC"
+    ,"Comprovar o efeito de timeout e falha HTTP do telegram-alert sobre a transação do lead"
+    ,"Escolher e validar um único mecanismo real de notificação, com recibo, retry e reconciliação persistentes"
+    ,"Validar deduplicação concorrente com Vellance, GPTMaker e demais canais em ambiente autorizado não produtivo"
+    ,"Confirmar e limpar, somente após autorização específica, os cadastros fictícios identificados pela consulta 018"
+    ,"Preparar o adaptador Cloudflare Workers/OpenNext e validar o preview antes da publicação"
+  ],
+  "decisoesTecnicas": [
+    "Buckets privados com URLs temporárias para mídia pública de imóveis publicados",
+    "Chave publicável protegida por RLS; nenhuma secret ou service_role utilizada",
+    "Autenticação e renovação de sessão adiadas para a Fase 04",
+    "Vídeos armazenados somente como links externos",
+    "Registros demonstrativos são sempre privados no banco e no Storage",
+    "Plantas, unidades e configurações do site exigem sinalização explícita de visibilidade",
+    "REVOKE limitado às tabelas pertencentes ao projeto",
+    "Migração inicial protegida por transação BEGIN/COMMIT",
+    "Autorização administrativa baseada em vínculo explícito com auth.users e RLS",
+    "Nenhum usuário autenticado recebe privilégios administrativos automaticamente",
+    "Sessões validadas com getClaims no proxy e novamente nas operações de servidor",
+    "Nenhuma chave privilegiada é utilizada pelo frontend ou pelas rotas administrativas",
+    "Sem fallback local silencioso quando PROPERTY_DATA_SOURCE=supabase",
+    "Migração 202612080002 aplicada remotamente com autorização explícita",
+    "Properties permanece como modelo canônico; dados importados ficam isolados do conteúdo publicado",
+    "Publicação permanece independente da origem e do status de sincronização",
+    "Campos com alteração manual podem ser protegidos contra sincronizações futuras",
+    "Credenciais de fornecedores não serão armazenadas nas tabelas de integração",
+    "Migração 202612080003 aplicada remotamente com autorização explícita",
+    "Novos imóveis administrativos usam a fonte manual e iniciam como rascunho por padrão",
+    "Endereços completos permanecem em tabela privada e só são projetados publicamente por decisão explícita",
+    "Operações administrativas de imóveis são validadas no servidor e novamente por RLS no banco",
+    "Arquivamento substitui exclusão definitiva no painel",
+    "Migração 202612080004 aplicada remotamente com autorização explícita",
+    "Chave do Geoapify permanece somente no servidor e nunca utiliza prefixo NEXT_PUBLIC_",
+    "Resultados aproximados exigem conferência do marcador antes do salvamento",
+    "Tiles do OpenStreetMap são carregados somente após ação explícita para abrir o mapa",
+    "Migrações 202612080005 e 202612080006 aplicadas e alinhadas no projeto remoto correto",
+    "Etapas 4.3.3 e 4.3.4 e integração DWV adiadas sem excluir tabelas ou contratos existentes",
+    "Arquivos de imagem são validados, redimensionados e recodificados no servidor antes do Storage privado",
+    "Fotografias usam WebP até 1920 px; plantas usam PNG até 3000 px para preservar legibilidade",
+    "Vídeos permanecem externos; YouTube usa incorporação sem cookies e tours usam lista fechada de hosts",
+    "Migração 007 aplicada remotamente após autorização explícita",
+    "URLs assinadas públicas e cache usam validade máxima de cinco minutos; novas URLs deixam de ser emitidas imediatamente após despublicação",
+    "A integração de leads será server-to-server e independente da arquitetura multifonte de imóveis",
+    "O navegador nunca receberá credenciais nem chamará diretamente o CRM",
+    "Credenciais gerais service_role, tokens de usuário e autenticação da CLI não serão reutilizados na integração",
+    "Repetição idempotente, contato recorrente e conflito de identidade serão tratados como casos distintos",
+    "Falha de notificação não poderá apagar ou duplicar um lead aceito",
+    "Mudanças futuras permanecerão desligadas por feature flag até autorização e validação",
+    "A persistência da integração permanece em schema dedicado e acessível ao writer somente por SECURITY DEFINER",
+    "Nonces são reivindicados antes do processamento e idempotência vincula chave, request_id e hash do payload",
+    "Recorrências registram interesse e histórico sem alterar status, corretor, resumo ou observações",
+    "Formulários comerciais usam um endpoint server-side e nunca recebem segredo HMAC no navegador",
+    "Rastreamento UTM completo permanece no contexto de interesse compatível, sem presumir novas colunas",
+    "A interface só informa sucesso após confirmação positiva do pipeline CRM",
+    "Aceite do lead e entrega da notificação possuem estados independentes",
+    "Novos leads e novos interesses legítimos geram alertas distintos; replay idempotente permanece silencioso",
+    "O bot e o trigger existentes serão reutilizados; nenhum mecanismo paralelo será criado sem nova autorização"
+    ,"A hyper-api usa origem exata heber-reis-imoveis para selecionar a mensagem de Heber Reis e mantém o formato legado para todas as demais origens"
+    ,"E-mail, imóvel e finalidade só aparecem na notificação quando estiverem disponíveis no payload recebido"
+    ,"Cloudflare Workers com OpenNext é o candidato gratuito prioritário para a publicação comercial"
+    ,"Três players institucionais HTML5 e o painel de vídeos foram implementados localmente com integração R2 preparada"
+    ,"Migração 202612150008 de referências de vídeos e RLS foi aplicada exclusivamente no Supabase Heber Reis Imóveis após dry-run limpo"
+    ,"Bucket R2 privado heber-reis-imoveis-videos, CORS, upload SigV4, HTTP Range e limpeza de objeto temporário foram validados"
+    ,"Migração 202612170009 de identificadores aplicada exclusivamente no projeto Heber Reis Imóveis após dry-run limpo e histórico alinhado de 001 a 009"
+    ,"Cadastro administrativo em seis etapas estabilizado com salvamento automático em rascunho, identificadores sequenciais, mapa, mídias e revisão"
+    ,"Homepage estabilizada com Destaques trapezoidais, imóveis publicados e três vídeos institucionais preservados"
+    ,"Planta Capturar.JPG criada no teste removida de forma controlada; imóvel b8d03435-b90a-491d-9cbf-84de42fe449c permaneceu publicado com seis fotografias e dados preservados"
+    ,"Integridade pós-limpeza confirmou seis registros e seis objetos de fotografias, nenhuma planta residual e três posições de vídeo preservadas"
+    ,"Estabilização validada com 65 testes automatizados, ESLint, TypeScript e build de produção aprovados"
+    ,"Checkpoint publicado em 18/12/2026 no Cloudflare Worker heber-reis-imoveis, versão 49154484-fdbc-4221-bf6f-7905c69cab53"
+    ,"Verificação externa confirmou HTTP 200 nas páginas públicas, documentos legais, robots.txt, sitemap e login administrativo"
+    ,"Reformulação comercial versionada no commit 94e18b6 e enviada para origin/experimental/redesign-alto"
+    ,"Fotografia pessoal removida do pacote público e substituída pelo marcador textual HR compatível com a identidade provisória"
+    ,"Versão Cloudflare 3458a372-17f8-416c-a550-65d3b90a6f5d publicada e validada externamente com páginas públicas HTTP 200 e fotografia pessoal HTTP 404"
+    ,"Erro intermitente Cloudflare 1102 reproduzido na reformulação publicada, inclusive na página inicial e no login administrativo"
+    ,"Rollback emergencial executado para a versão estável 63ceb344-6761-4506-b571-dba225db37f2 com 100% do tráfego"
+    ,"Estabilização pós-rollback confirmada por 20 respostas HTTP 200 consecutivas na página inicial e 20 no login administrativo"
+    ,"Incompatibilidade do rollback 63ceb344 identificada: painel atual recebia HTTP 404 nas APIs de CEP e geocodificação"
+    ,"Checkpoint 49154484-fdbc-4221-bf6f-7905c69cab53 restaurado com as APIs administrativas presentes e 40 respostas HTTP 200 consecutivas"
+    ,"Consultas de mídia otimizadas em lote e carregamento duplicado do detalhe eliminado com cache por requisição"
+    ,"Cache incremental persistente OpenNext habilitado no prefixo isolado incremental-cache do bucket R2 existente, com fila e cache de tags em Durable Objects"
+    ,"Versão Cloudflare 23b8e022-6d8c-410f-b2d4-53b92bd1c3ea publicada após autorização explícita, sem contratação de plano ou criação de bucket"
+    ,"Validação pós-publicação confirmou 80 respostas HTTP 200 consecutivas nas páginas críticas e 10 respostas JSON controladas no endpoint comercial, sem erro 1102"
+    ,"Formulário de imóvel otimizado para consultar somente ID, referência e slug do imóvel publicado, sem carregar catálogo ou assinar mídias"
+    ,"Fallback dos canais comerciais corrigido para abrir WhatsApp ou e-mail mesmo durante indisponibilidade temporária do CRM"
+    ,"Versão Cloudflare 03cfbb15-6d19-4931-b0a8-6b7fb894c4dd publicada e validada com 45 respostas HTTP 200 e 5 validações JSON sem criar lead"
+    ,"Falha do formulário isolada no redirecionamento regional da Edge Function Supabase quando acessada pelo Cloudflare Worker"
+    ,"Transporte CRM corrigido para seguir manualmente apenas redirects HTTPS do mesmo projeto Supabase e caminho da função, preservando POST e HMAC"
+    ,"Fluxo completo do site ao CRM validado em produção com HTTP 200, status success e request_id confirmado"
+    ,"Área de Configurações profissionais implementada localmente com nome, função, CRECI, WhatsApp, e-mail, região e foto de perfil"
+    ,"Foto de perfil integrada ao formulário dos imóveis com otimização WebP, remoção de metadados e fallback textual HR"
+    ,"Migração 011 preparada localmente para site_settings e bucket público site-assets com escrita restrita ao administrador"
+    ,"Cadastro de imóvel corrigido para validar cada etapa antes de avançar e preservar Valores quando o salvamento automático encontra pendências"
+    ,"Organização imobiliária detalhada implementada localmente no painel e na página pública, preservando galeria, identidade, preço e formulário lateral"
+    ,"Migration 012 preparada sem aplicação remota para áreas adicionais, informações opcionais, taxonomia de características, aplicabilidade por tipo e proximidades"
+    ,"Página pública passou a ocultar seções e valores vazios ou zerados e limitar listas extensas a oito itens com Ver mais e Ver menos"
+    ,"Validação direcionada aprovada com 68 testes, TypeScript, ESLint, build e inspeção visual local em desktop e celular"
+  ],
+  "bloqueios": [],
+  "proximaFase": "Aguardar nova autorização; domínio personalizado permanece fora do escopo"
+}

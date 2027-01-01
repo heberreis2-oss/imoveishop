@@ -1,0 +1,6 @@
+-- OPCIONAL. Não execute em produção. Todos os registros são fictícios e iniciam como draft.
+insert into public.categories(name,slug) values ('Imóveis de terceiros','imoveis-de-terceiros'),('Lançamentos','lancamentos'),('Imóveis na planta','imoveis-na-planta'),('Terrenos','terrenos'),('Investimentos imobiliários','investimentos-imobiliarios') on conflict do nothing;
+insert into public.property_types(name,slug) values ('Casa','casa'),('Apartamento','apartamento'),('Terreno','terreno') on conflict do nothing;
+insert into public.locations(city,state,neighborhood) values ('Maringá','PR','Região demonstrativa') on conflict do nothing;
+insert into public.properties(category_id,property_type_id,location_id,reference_code,slug,title,description,price,price_prefix,bedrooms,suites,bathrooms,parking_spaces,private_area,total_area,construction_stage,availability,publication_status,featured,is_demo)
+select c.id,t.id,l.id,'DEMO-DB-001','residencia-demonstrativa-db','Residência Demonstrativa DB','Registro fictício opcional para validação local. Não representa oferta real.',1000000,'Valor demonstrativo',3,2,3,2,180,300,'Pronto','available','draft',false,true from public.categories c,public.property_types t,public.locations l where c.slug='imoveis-de-terceiros' and t.slug='casa' and l.neighborhood='Região demonstrativa' on conflict(reference_code) do nothing;

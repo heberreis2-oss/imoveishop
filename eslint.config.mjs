@@ -1,0 +1,19 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
+  globalIgnores([
+    ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
+    ".wrangler-dry-run/**",
+    "out/**",
+    "build/**",
+    "cloudflare-env.d.ts",
+    "next-env.d.ts",
+    "supabase/proposals/functions/*/index.ts",
+  ]),
+]);

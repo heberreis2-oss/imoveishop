@@ -1,0 +1,11 @@
+# Copie para .dev.vars somente para o preview local. Nunca versione os valores reais.
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_substitua_aqui
+PROPERTY_DATA_SOURCE=supabase
+VIRTUAL_TOUR_ALLOWED_HOSTS=my.matterport.com
+GEOAPIFY_API_KEY=substitua_pela_chave_restrita_do_projeto
+CRM_INTEGRATION_ENABLED=true
+CRM_INTEGRATION_URL=https://seu-endpoint-autorizado/functions/v1/heber_reis_receive_lead
+CRM_INTEGRATION_KEY_ID=substitua_pelo_identificador_nao_secreto
+CRM_INTEGRATION_HMAC_SECRET=substitua_pelo_segredo_gerenciado
+CRM_CONTACT_FINGERPRINT_PEPPER=substitua_pelo_segredo_gerenciado

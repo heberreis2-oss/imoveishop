@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Bath, BedDouble, Car, FilePenLine, MapPin, Maximize2 } from "lucide-react";
+import { PropertyActions } from "@/components/property-actions";
+import { PropertyGallery } from "@/components/property-gallery";
+import { getAdminProperty } from "@/lib/admin-properties";
+import { youtubeEmbedUrl } from "@/lib/media-validation";
+import { FloorPlanGallery } from "@/components/floor-plan-gallery";
+import { availabilityLabel, hasPositiveQuantity, validCoordinates } from "@/lib/property-display";
+
+export const metadata={title:"Pré-visualizar imóvel — Administração",robots:{index:false,follow:false}};
+const money=(value:unknown)=>value==null?"Sob consulta":new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(value));
+
+export default async function PreviewPropertyPage({params}:{params:Promise<{id:string}>}) {
+  const {id}=await params; const property=await getAdminProperty(id); if(!property)notFound();
+  const location=property.locations as unknown as {city?:string;neighborhood?:string;latitude?:number|null;longitude?:number|null}|null;
+  const address=property.address as {show_public_address?:boolean}|null;
+  const coordinates=address?.show_public_address===true?validCoordinates(location?.latitude,location?.longitude):null;
+  const media=(property.media??[]) as Array<{kind:string;preview_url:string;is_cover:boolean;is_public:boolean}>;
+  const photos=media.filter(item=>item.kind==="photo").sort((a,b)=>Number(b.is_cover)-Number(a.is_cover)).map(item=>item.preview_url).filter(Boolean);
+  const plans=media.filter(item=>item.kind==="floor_plan").map(item=>item.preview_url).filter(Boolean);
+  const videos=(property.videos??[]) as Array<{id:string;external_url:string;title:string|null;content_type:string}>;
+  const title=String(property.title);
+  const published=property.publication_status==="published";
+  return <main className="admin-main admin-ad-preview"><div className="admin-preview-banner"><div><strong>Pré-visualização administrativa protegida</strong><span>Esta tela não publica o imóvel.</span></div><Link href={`/admin/imoveis/${id}/editar`}><FilePenLine/>Voltar à edição</Link></div><article className="property-detail"><section className="detail-heading"><div><p className="eyebrow">Ref. {String(property.reference_code)}</p><h1>{title}</h1><p><MapPin/> {[location?.neighborhood,location?.city].filter(Boolean).join(", ")||"Localização sob consulta"}</p></div><div className="detail-price"><strong>{money(property.price)}</strong><span>{availabilityLabel(property.availability)}</span></div></section><PropertyGallery photos={photos} title={title}/><section className="detail-layout"><article className="detail-content"><h2>Sobre este imóvel</h2><p>{String(property.description)}</p><div className="spec-grid">{hasPositiveQuantity(property.bedrooms)&&<span><BedDouble/><strong>{String(property.bedrooms)}</strong><small>Dormitórios</small></span>}{hasPositiveQuantity(property.suites)&&<span><Bath/><strong>{String(property.suites)}</strong><small>Suítes</small></span>}{hasPositiveQuantity(property.bathrooms)&&<span><Bath/><strong>{String(property.bathrooms)}</strong><small>Banheiros</small></span>}{hasPositiveQuantity(property.parking_spaces)&&<span><Car/><strong>{String(property.parking_spaces)}</strong><small>Vagas</small></span>}{hasPositiveQuantity(property.private_area)&&<span><Maximize2/><strong>{String(property.private_area)} m²</strong><small>Área privativa</small></span>}{hasPositiveQuantity(property.total_area)&&<span><Maximize2/><strong>{String(property.total_area)} m²</strong><small>Área total</small></span>}</div>{plans.length>0&&<section className="detail-section"><h2>Plantas</h2><FloorPlanGallery plans={plans} title={title}/></section>}{videos.length>0&&<section className="detail-section"><h2>Vídeos e tours virtuais</h2><div className="external-media-public">{videos.map(item=>{const embed=item.content_type==="video"?youtubeEmbedUrl(item.external_url):null;return <article key={item.id}><h3>{item.title||"Conteúdo do imóvel"}</h3>{embed?<iframe src={embed} title={item.title||"Vídeo do imóvel"} loading="lazy" allowFullScreen/>:<a href={item.external_url} target="_blank" rel="noopener noreferrer">Abrir tour virtual</a>}</article>})}</div></section>}{coordinates&&<section className="detail-section"><h2>Localização</h2><iframe className="property-map" title="Mapa da localização autorizada" loading="lazy" referrerPolicy="no-referrer" src={`https://www.openstreetmap.org/export/embed.html?bbox=${coordinates.longitude-0.008}%2C${coordinates.latitude-0.006}%2C${coordinates.longitude+0.008}%2C${coordinates.latitude+0.006}&layer=mapnik&marker=${coordinates.latitude}%2C${coordinates.longitude}`}/></section>}<section className="detail-section professional-signature"><strong>Heber Reis</strong><span>Corretor de imóveis · CRECI-PR 55693</span></section></article><aside><PropertyActions title={title} reference={String(property.reference_code)} slug={String(property.slug)} allowShare={published}/>{!published&&<p>O compartilhamento público fica disponível somente após a publicação.</p>}</aside></section></article><Link className="admin-preview-back" href="/admin/imoveis"><ArrowLeft/>Voltar aos imóveis</Link></main>;
+}
