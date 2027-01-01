@@ -20,7 +20,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const rangeError = Boolean(minPrice && maxPrice && maxPrice < minPrice);
   const filters: PropertyFilters = {
     ...(business === "Compra" ? { purpose: "sale" } : {}),
-    ...(["Investimentos imobiliários", "Imóveis de terceiros"].includes(business ?? "") ? { category: business } : {}),
+    ...(["Investimentos imobiliários", "Imóveis prontos"].includes(business ?? "") ? { category: business } : {}),
     type: str(query, "type"), city: str(query, "city"), neighborhood: str(query, "neighborhood"), stage: str(query, "stage"),
     minPrice, maxPrice, bedrooms: positiveNumber(query, "bedrooms"), suites: positiveNumber(query, "suites"),
     parkingSpaces: positiveNumber(query, "parkingSpaces"), minArea: positiveNumber(query, "minArea"), sort: str(query, "sort")
