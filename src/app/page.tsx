@@ -67,8 +67,8 @@ export default async function HomePage() {
           {spotlight ? (
             <article className={styles.spotlight}>
               <div className={styles.spotlightImage}>
-                <Image src={spotlight.photos[0] ?? editorialHighlights[0].src} alt={`Imagem de ${spotlight.title}, demonstração fictícia`} fill sizes="(max-width: 760px) 100vw, 68vw" />
-                <span>Demonstração fictícia</span>
+                <Image src={spotlight.photos[0] ?? editorialHighlights[0].src} alt={`Imagem de ${spotlight.title}${spotlight.isDemo ? ", demonstração fictícia" : ""}`} fill sizes="(max-width: 760px) 100vw, 68vw" />
+                {spotlight.isDemo && <span>Demonstração fictícia</span>}
               </div>
               <div className={styles.spotlightCard}>
                 <p className={styles.eyebrow}>Imóvel em destaque</p>
