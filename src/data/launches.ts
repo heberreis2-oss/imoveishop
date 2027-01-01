@@ -2,7 +2,7 @@ import type { Property } from "@/data/properties";
 
 // Lançamentos cadastrados a partir das tabelas da DWV (conferidas em 2027-01-01).
 // Preços são "a partir de" (menor unidade disponível na tabela) e devem ser
-// atualizados quando a tabela mudar. Fotos: material oficial da incorporadora.
+// atualizados quando a tabela mudar. Fotos: galerias do DWV.
 const leisure = ["Academia","Área gourmet","Bar","Bicicletário","Coworking","Delivery room","Espaço de descompressão","Horta coletiva","Lavanderia compartilhada","Pet wash","Piscina","Rent room","Rooftop","Skybar","Solarium"];
 
 export const launches: Property[] = [
@@ -14,7 +14,7 @@ export const launches: Property[] = [
     city: "Maringá", neighborhood: "Zona 01", bedrooms: 1, parkingSpaces: 1,
     privateArea: 26.2, area: "26,20 a 33,60 m²", stage: "Em obras",
     features: ["Studios e lofts", "1 dormitório", "1 vaga"], infrastructure: leisure,
-    photos: ["/lancamentos/be-dumont/1.webp", "/lancamentos/be-dumont/2.webp"],
+    photos: ["/lancamentos/be-dumont/1.webp", "/lancamentos/be-dumont/2.webp", "/lancamentos/be-dumont/3.webp", "/lancamentos/be-dumont/4.webp", "/lancamentos/be-dumont/5.webp", "/lancamentos/be-dumont/6.webp", "/lancamentos/be-dumont/7.webp", "/lancamentos/be-dumont/8.webp", "/lancamentos/be-dumont/9.webp", "/lancamentos/be-dumont/10.webp", "/lancamentos/be-dumont/11.webp", "/lancamentos/be-dumont/12.webp", "/lancamentos/be-dumont/13.webp", "/lancamentos/be-dumont/14.webp", "/lancamentos/be-dumont/15.webp", "/lancamentos/be-dumont/16.webp", "/lancamentos/be-dumont/17.webp", "/lancamentos/be-dumont/18.webp"],
     builder: "BE — A Moradia do Futuro", deliveryDate: "Previsão de entrega: abril de 2029",
     availability: "Disponível", featured: false, createdAt: "2027-01-01", updatedAt: "2027-01-01",
   },
@@ -26,7 +26,7 @@ export const launches: Property[] = [
     city: "Maringá", neighborhood: "Jardim Aclimação", bedrooms: 1, parkingSpaces: 1,
     privateArea: 32.5, area: "32,50 a 33,16 m²", stage: "Em obras",
     features: ["Studios", "1 dormitório", "1 a 2 vagas", "Open mall Kaá Square integrado"], infrastructure: leisure,
-    photos: ["/lancamentos/be-garden-kaa-square/2.webp"], floorPlans: ["/lancamentos/be-garden-kaa-square/1.webp"],
+    photos: ["/lancamentos/be-garden-kaa-square/1.webp", "/lancamentos/be-garden-kaa-square/2.webp", "/lancamentos/be-garden-kaa-square/3.webp", "/lancamentos/be-garden-kaa-square/4.webp", "/lancamentos/be-garden-kaa-square/5.webp", "/lancamentos/be-garden-kaa-square/6.webp", "/lancamentos/be-garden-kaa-square/7.webp", "/lancamentos/be-garden-kaa-square/8.webp", "/lancamentos/be-garden-kaa-square/9.webp", "/lancamentos/be-garden-kaa-square/10.webp", "/lancamentos/be-garden-kaa-square/11.webp", "/lancamentos/be-garden-kaa-square/12.webp", "/lancamentos/be-garden-kaa-square/13.webp", "/lancamentos/be-garden-kaa-square/14.webp", "/lancamentos/be-garden-kaa-square/15.webp", "/lancamentos/be-garden-kaa-square/16.webp", "/lancamentos/be-garden-kaa-square/17.webp", "/lancamentos/be-garden-kaa-square/18.webp", "/lancamentos/be-garden-kaa-square/19.webp", "/lancamentos/be-garden-kaa-square/20.webp", "/lancamentos/be-garden-kaa-square/21.webp", "/lancamentos/be-garden-kaa-square/22.webp", "/lancamentos/be-garden-kaa-square/23.webp", "/lancamentos/be-garden-kaa-square/24.webp"],
     builder: "BE — A Moradia do Futuro", deliveryDate: "Previsão de entrega: janeiro de 2027",
     availability: "Disponível", featured: false, createdAt: "2027-01-01", updatedAt: "2027-01-01",
   },
@@ -38,7 +38,7 @@ export const launches: Property[] = [
     city: "Maringá", neighborhood: "Zona 07", bedrooms: 1, parkingSpaces: 1,
     privateArea: 26.39, area: "26,39 a 28,86 m²", stage: "Em obras",
     features: ["Studios e lofts", "1 dormitório", "1 vaga"], infrastructure: leisure,
-    photos: ["/lancamentos/be-sao-paulo/1.webp", "/lancamentos/be-sao-paulo/2.webp"],
+    photos: ["/lancamentos/be-sao-paulo/1.webp", "/lancamentos/be-sao-paulo/2.webp", "/lancamentos/be-sao-paulo/3.webp", "/lancamentos/be-sao-paulo/4.webp", "/lancamentos/be-sao-paulo/5.webp", "/lancamentos/be-sao-paulo/6.webp", "/lancamentos/be-sao-paulo/7.webp", "/lancamentos/be-sao-paulo/8.webp", "/lancamentos/be-sao-paulo/9.webp", "/lancamentos/be-sao-paulo/10.webp", "/lancamentos/be-sao-paulo/11.webp", "/lancamentos/be-sao-paulo/12.webp", "/lancamentos/be-sao-paulo/13.webp", "/lancamentos/be-sao-paulo/14.webp", "/lancamentos/be-sao-paulo/15.webp", "/lancamentos/be-sao-paulo/16.webp", "/lancamentos/be-sao-paulo/17.webp"],
     builder: "BE — A Moradia do Futuro", deliveryDate: "Previsão de entrega: maio de 2028",
     availability: "Disponível", featured: false, createdAt: "2027-01-01", updatedAt: "2027-01-01",
   },
@@ -50,7 +50,7 @@ export const launches: Property[] = [
     city: "Maringá", neighborhood: "Zona 01", bedrooms: 1, parkingSpaces: 1,
     privateArea: 33.34, area: "33,34 a 68,04 m²", stage: "Em obras",
     features: ["Studios e studios duplos", "1 a 2 dormitórios", "1 vaga"], infrastructure: leisure,
-    photos: ["/lancamentos/be-bonifacio/1.webp"],
+    photos: ["/lancamentos/be-bonifacio/1.webp", "/lancamentos/be-bonifacio/2.webp", "/lancamentos/be-bonifacio/3.webp", "/lancamentos/be-bonifacio/4.webp", "/lancamentos/be-bonifacio/5.webp", "/lancamentos/be-bonifacio/6.webp", "/lancamentos/be-bonifacio/7.webp", "/lancamentos/be-bonifacio/8.webp", "/lancamentos/be-bonifacio/9.webp", "/lancamentos/be-bonifacio/10.webp", "/lancamentos/be-bonifacio/11.webp", "/lancamentos/be-bonifacio/12.webp", "/lancamentos/be-bonifacio/13.webp", "/lancamentos/be-bonifacio/14.webp", "/lancamentos/be-bonifacio/15.webp", "/lancamentos/be-bonifacio/16.webp", "/lancamentos/be-bonifacio/17.webp", "/lancamentos/be-bonifacio/18.webp", "/lancamentos/be-bonifacio/19.webp", "/lancamentos/be-bonifacio/20.webp", "/lancamentos/be-bonifacio/21.webp", "/lancamentos/be-bonifacio/22.webp", "/lancamentos/be-bonifacio/23.webp", "/lancamentos/be-bonifacio/24.webp", "/lancamentos/be-bonifacio/25.webp", "/lancamentos/be-bonifacio/26.webp", "/lancamentos/be-bonifacio/27.webp"],
     builder: "BE — A Moradia do Futuro", deliveryDate: "Previsão de entrega: julho de 2028",
     availability: "Disponível", featured: false, createdAt: "2027-01-01", updatedAt: "2027-01-01",
   },
