@@ -150,3 +150,28 @@
 }
 
 @media(prefers-reduced-motion:reduce){.highlightCard img,.root :global(.main-nav a){transition:none}}
+
+/* Faixa de construtoras em movimento (estilo editorial) */
+.buildersStrip{margin:-55px 0 88px;text-align:center}
+.buildersLabel{margin:0 0 34px;color:#8a7a5c;font-size:.68rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marqueeTrack{display:flex;width:max-content;animation:builders-marquee 55s linear infinite}
+.marquee:hover .marqueeTrack,.marquee:focus-within .marqueeTrack,.marquee:active .marqueeTrack{animation-play-state:paused}
+.marqueeGroup{display:flex;align-items:center;gap:110px;padding-right:110px}
+@keyframes builders-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.builderLogoLink{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:96px;text-decoration:none}
+.builderLogo{width:auto;max-width:240px;object-fit:contain;opacity:.72;filter:saturate(.82);transition:opacity .35s ease,filter .35s ease}
+.builderLogoLink:hover .builderLogo,.builderLogoLink:focus-visible .builderLogo{opacity:1;filter:saturate(1)}
+.builderLogoLink:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.buildersAll{display:inline-block;margin-top:36px;color:#9a763c;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+.buildersAll:hover{color:#06291F}
+@media(max-width:760px){
+  .buildersStrip{margin-bottom:72px}
+  .marqueeGroup{gap:64px;padding-right:64px}
+  .marqueeTrack{animation-duration:42s}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto;mask-image:none}
+  .marqueeTrack{animation:none}
+  .builderLogo{transition:none}
+}

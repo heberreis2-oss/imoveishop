@@ -23,16 +23,34 @@ const editorialHighlights = [
 
 export default async function HomePage() {
   const [properties, homeVideos] = await Promise.all([propertyRepository.list({ sort: "recent" }), getPublicHomeVideos()]);
-  const featured = properties.filter((property) => property.featured);
-  const spotlight = featured[0] ?? properties[0];
-  const highlights = (featured.length >= 3 ? featured : properties).slice(0, 3);
+  const readyProperties = properties.filter((property) => property.category !== "Lançamentos");
+  const launches = properties.filter((property) => property.category === "Lançamentos");
+  const featured = readyProperties.filter((property) => property.featured);
+  const spotlight = featured[0] ?? readyProperties[0];
+  const highlights = (featured.length >= 3 ? featured : readyProperties).slice(0, 3);
   const highlightItems = Array.from({ length: 3 }, (_, index) => {
     const property = highlights[index];
     return property
       ? { href: `/imoveis/${property.slug}`, src: property.photos[0] ?? editorialHighlights[index].src, alt: `Imagem de ${property.title}` }
       : { href: "/imoveis", ...editorialHighlights[index] };
   });
-  const catalog = properties.slice(0, 8);
+  const catalog = readyProperties;
+  const builderOrder = ["BE", "Wegg", "PRC Aruna", "TRB", "OG3", "Evense", "HCR"];
+  const builderSlug = (name: string) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+  const presentBuilders = new Set(launches.map((launch) => {
+    const raw = (launch.builder ?? "").trim();
+    return raw.startsWith("BE") ? "BE" : raw.startsWith("PRC") ? "PRC Aruna" : raw;
+  }));
+  const builderLogos: Record<string, { src: string; width: number; height: number; displayHeight: number }> = {
+    BE: { src: "/construtoras/be.png", width: 252, height: 330, displayHeight: 78 },
+    Wegg: { src: "/construtoras/wegg.png", width: 300, height: 37, displayHeight: 30 },
+    "PRC Aruna": { src: "/construtoras/prc.png", width: 205, height: 200, displayHeight: 84 },
+    TRB: { src: "/construtoras/trb.png", width: 197, height: 43, displayHeight: 40 },
+    OG3: { src: "/construtoras/og3.png", width: 330, height: 97, displayHeight: 52 },
+    Evense: { src: "/construtoras/evense.png", width: 150, height: 36, displayHeight: 38 },
+    HCR: { src: "/construtoras/hcr.png", width: 744, height: 752, displayHeight: 84 },
+  };
+  const builders = builderOrder.filter((name) => presentBuilders.has(name)).map((name) => ({ name, slug: builderSlug(name), logo: builderLogos[name] }));
   const searchCities = mergeFilterOptions(BASE_CITY_OPTIONS, properties.map((property) => property.city));
   const searchTypes = mergeFilterOptions(PROPERTY_TYPE_OPTIONS, properties.map((property) => property.type));
   const videoByPosition = new Map(homeVideos.map((video) => [video.position, `/api/home-videos/${video.position}`]));
@@ -85,6 +103,40 @@ export default async function HomePage() {
             </article>
           ) : null}
 
+          {launches.length > 0 ? (
+            <section className={styles.buildersStrip} aria-labelledby="builders-strip-title">
+              <p className={styles.buildersLabel} id="builders-strip-title">Lançamentos das principais construtoras de Maringá</p>
+              <div className={styles.marquee}>
+                <div className={styles.marqueeTrack}>
+                  {[false, true].map((duplicate) => (
+                    <div className={styles.marqueeGroup} key={duplicate ? "copia" : "original"} aria-hidden={duplicate || undefined}>
+                      {builders.map((builder) => (
+                        <Link
+                          className={styles.builderLogoLink}
+                          href={`/lancamentos?construtora=${builder.slug}`}
+                          key={`${duplicate ? "copia-" : ""}${builder.slug}`}
+                          tabIndex={duplicate ? -1 : undefined}
+                          aria-label={`Ver lançamentos da construtora ${builder.name}`}
+                        >
+                          <Image
+                            className={styles.builderLogo}
+                            src={builder.logo.src}
+                            alt={`Logo ${builder.name}`}
+                            width={builder.logo.width}
+                            height={builder.logo.height}
+                            style={{ height: builder.logo.displayHeight }}
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Link className={styles.buildersAll} href="/lancamentos">Ver todos os lançamentos</Link>
+            </section>
+          ) : null}
+
+
           <section className={styles.highlights} aria-labelledby="highlights-title">
             <h2 id="highlights-title">Destaques</h2>
             <div className={styles.highlightGrid}>
@@ -98,7 +150,7 @@ export default async function HomePage() {
 
           <section className={styles.properties} id="imoveis" aria-labelledby="properties-title">
             <div className={styles.sectionTitle}>
-              <h2 id="properties-title">Imóveis</h2>
+              <h2 id="properties-title">Imóveis prontos</h2>
               <Link href="/imoveis">Ver todos</Link>
             </div>
             {catalog.length > 0 ? (

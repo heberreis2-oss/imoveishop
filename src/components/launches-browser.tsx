@@ -19,21 +19,30 @@ function builderName(property: Property): string {
   return raw;
 }
 
-export function LaunchesBrowser({ items }: { items: Property[] }) {
+export function builderSlug(name: string): string {
+  return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+}
+
+export function LaunchesBrowser({ items, initialBuilder }: { items: Property[]; initialBuilder?: string }) {
   const [filter, setFilter] = useState<StageFilter>("todos");
 
+  const scoped = useMemo(
+    () => (initialBuilder ? items.filter((item) => builderSlug(builderName(item)) === initialBuilder) : items),
+    [items, initialBuilder],
+  );
   const counts = useMemo(
     () => ({
-      todos: items.length,
-      "em-obras": items.filter((item) => item.stage !== "Pronto").length,
-      entregues: items.filter((item) => item.stage === "Pronto").length,
+      todos: scoped.length,
+      "em-obras": scoped.filter((item) => item.stage !== "Pronto").length,
+      entregues: scoped.filter((item) => item.stage === "Pronto").length,
     }),
-    [items],
+    [scoped],
   );
 
   const groups = useMemo(() => {
     const visible = items.filter((item) =>
-      filter === "todos" ? true : filter === "entregues" ? item.stage === "Pronto" : item.stage !== "Pronto",
+      (filter === "todos" ? true : filter === "entregues" ? item.stage === "Pronto" : item.stage !== "Pronto") &&
+      (!initialBuilder || builderSlug(builderName(item)) === initialBuilder),
     );
     const byBuilder = new Map<string, Property[]>();
     for (const item of visible) {
@@ -43,7 +52,7 @@ export function LaunchesBrowser({ items }: { items: Property[] }) {
     const ordered = builderOrder.filter((name) => byBuilder.has(name));
     const rest = [...byBuilder.keys()].filter((name) => !builderOrder.includes(name)).sort();
     return [...ordered, ...rest].map((name) => ({ name, items: byBuilder.get(name) ?? [] }));
-  }, [items, filter]);
+  }, [items, filter, initialBuilder]);
 
   const visibleCount = groups.reduce((total, group) => total + group.items.length, 0);
 
@@ -59,6 +68,7 @@ export function LaunchesBrowser({ items }: { items: Property[] }) {
         <p>
           <strong>{visibleCount}</strong>{" "}
           {visibleCount === 1 ? "lançamento encontrado" : "lançamentos encontrados"}
+          {initialBuilder ? <>{" "}· <Link href="/lancamentos">ver todas as construtoras</Link></> : null}
         </p>
         <div className="launches-filter" role="group" aria-label="Filtrar por estágio da obra">
           {options.map((option) => (
