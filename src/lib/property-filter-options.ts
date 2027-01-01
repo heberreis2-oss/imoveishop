@@ -1,4 +1,4 @@
-export const BUSINESS_OPTIONS = ["Compra", "Investimentos imobiliários", "Imóveis de terceiros"] as const;
+export const BUSINESS_OPTIONS = ["Compra", "Investimentos imobiliários", "Imóveis prontos"] as const;
 
 export const PROPERTY_TYPE_OPTIONS = [
   "Casa", "Apartamento", "Sobrado", "Kitnet", "Studio", "Loft", "Cobertura", "Terreno",
