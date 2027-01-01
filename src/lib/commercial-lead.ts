@@ -1,3 +1,4 @@
+import { launches } from "../data/launches.ts";
 import { isUuidV4, normalizeBrazilianPhone, normalizeEmail } from "./crm-integration/validation.ts";
 import type { LeadSourceChannel } from "./crm-integration/types.ts";
 import type { SiteLeadSubmission } from "./crm-integration/site-service.ts";
@@ -100,7 +101,12 @@ export function parseCommercialLeadPayload(value: unknown): CommercialParseResul
   if (!pagePath) fields.form = "Página de origem inválida.";
   if (raw.consent !== true || !consentVersion) fields.consent = "É necessário concordar com o uso dos dados para atendimento.";
   const propertyPurpose = purpose === "property-interest" || purpose === "visit" || purpose === "launch";
-  if ((propertyPurpose && !isUuidV4(propertyId)) || (!propertyPurpose && propertyId !== undefined)) {
+  // Lançamentos cadastrados em código não têm UUID do Supabase: só são aceitos
+  // se o id existir na lista conhecida e a página for a do próprio empreendimento.
+  const launch = typeof propertyId === "string" ? launches.find((item) => item.id === propertyId) : undefined;
+  const launchPageMatches = launch !== undefined && pagePath !== null &&
+    pagePath.replace(/\/$/u, "") === `/imoveis/${launch.slug}`;
+  if ((propertyPurpose && !isUuidV4(propertyId) && !launchPageMatches) || (!propertyPurpose && propertyId !== undefined)) {
     fields.property_id = "Imóvel de interesse inválido.";
   }
   if (Object.values(tracking).some((item) => item === null)) fields.form = "Parâmetros de origem inválidos.";
@@ -111,6 +117,7 @@ export function parseCommercialLeadPayload(value: unknown): CommercialParseResul
     message,
     "[Contexto comercial]",
     `Finalidade: ${COMMERCIAL_PURPOSE_LABELS[purpose!]}`,
+    ...(launch ? [`Empreendimento: ${launch.title}`, `Referência: ${launch.reference}`] : []),
     `Página: ${pagePath}`,
     trackingLine("UTM source", tracking.source ?? undefined),
     trackingLine("UTM medium", tracking.medium ?? undefined),
@@ -118,14 +125,17 @@ export function parseCommercialLeadPayload(value: unknown): CommercialParseResul
     trackingLine("UTM content", tracking.content ?? undefined),
     trackingLine("UTM term", tracking.term ?? undefined)
   ].filter(Boolean).join("\n");
-  const channel: LeadSourceChannel = propertyPurpose ? "property-contact" : "general-contact";
+  // O CRM exige property_id UUID em "property-contact"; lançamento em código
+  // segue pelo canal geral, identificado no contexto acima, e chega à mesma
+  // notificação (Telegram/e-mail) dos demais leads.
+  const channel: LeadSourceChannel = propertyPurpose && !launch ? "property-contact" : "general-contact";
 
   return {
     ok: true,
     submission: {
       submissionId: raw.submission_id as string,
       name: name!, phone: phone!, ...(email ? { email } : {}), message: context,
-      ...(propertyId ? { propertyId: propertyId as string } : {}),
+      ...(propertyId && !launch ? { propertyId: propertyId as string } : {}),
       channel, consent: true, consentTextVersion: consentVersion!,
       ...(tracking.campaign ? { campaign: tracking.campaign } : {}),
       honeypot: typeof raw.website === "string" ? raw.website : "invalid",
