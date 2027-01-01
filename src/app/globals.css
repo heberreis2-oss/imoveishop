@@ -598,3 +598,11 @@ h2 { margin:0; font-size:clamp(2.5rem,5vw,4.25rem); line-height:.98; letter-spac
     grid-column: 1 / -1;
   }
 }
+
+/* Página de lançamentos: sem filtros, grade larga em 3 colunas (a
+   .catalog-body reserva 280px para filtros e espremia os cards). */
+.launches-body{display:block}
+.launches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.launches-grid>a{display:block;height:100%}
+@media(max-width:1000px){.launches-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.launches-grid{grid-template-columns:1fr}}

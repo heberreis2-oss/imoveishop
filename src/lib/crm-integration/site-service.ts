@@ -9,6 +9,9 @@ export type SiteLeadSubmission = {
   email?: string;
   message?: string;
   propertyId?: string;
+  // Interesse já resolvido no servidor (lançamentos em código, sem registro
+  // no Supabase): id UUID estável, referência identificada e URL pública.
+  propertyInterest?: PublicPropertyInterest;
   channel: LeadSourceChannel;
   consent: boolean;
   consentTextVersion: string;
@@ -59,10 +62,15 @@ export function createSiteLeadService(options: Options) {
 
     let property: PublicPropertyInterest | null = null;
     if (submission.channel === "property-contact") {
-      if (!submission.propertyId) return localError("validation_failed");
-      property = await options.properties.findPublished(submission.propertyId);
-      if (!property) return localError("validation_failed");
-    } else if (submission.propertyId) {
+      if (submission.propertyInterest) {
+        property = submission.propertyInterest;
+      } else if (submission.propertyId) {
+        property = await options.properties.findPublished(submission.propertyId);
+        if (!property) return localError("validation_failed");
+      } else {
+        return localError("validation_failed");
+      }
+    } else if (submission.propertyId || submission.propertyInterest) {
       return localError("validation_failed");
     }
 

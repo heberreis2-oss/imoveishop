@@ -1,4 +1,4 @@
-import { launches } from "../data/launches.ts";
+import { launchCrmPropertyIds, launches } from "../data/launches.ts";
 import { isUuidV4, normalizeBrazilianPhone, normalizeEmail } from "./crm-integration/validation.ts";
 import type { LeadSourceChannel } from "./crm-integration/types.ts";
 import type { SiteLeadSubmission } from "./crm-integration/site-service.ts";
@@ -125,17 +125,23 @@ export function parseCommercialLeadPayload(value: unknown): CommercialParseResul
     trackingLine("UTM content", tracking.content ?? undefined),
     trackingLine("UTM term", tracking.term ?? undefined)
   ].filter(Boolean).join("\n");
-  // O CRM exige property_id UUID em "property-contact"; lançamento em código
-  // segue pelo canal geral, identificado no contexto acima, e chega à mesma
-  // notificação (Telegram/e-mail) dos demais leads.
-  const channel: LeadSourceChannel = propertyPurpose && !launch ? "property-contact" : "general-contact";
+  // Lançamento em código segue pelo mesmo canal dos imóveis prontos
+  // ("property-contact"), com o UUID estável do empreendimento e a
+  // identificação (nome + referência) resolvida no servidor. É a referência
+  // que entra no resumo do CRM e no alerta do Telegram; pelo canal geral ela
+  // ia nula e o lead chegava sem dizer qual era o empreendimento.
+  const launchCrmId = launch ? launchCrmPropertyIds[launch.slug] : undefined;
+  const channel: LeadSourceChannel = propertyPurpose ? "property-contact" : "general-contact";
+  const launchName = launch ? launch.title.split(" — ")[0] : undefined;
 
   return {
     ok: true,
     submission: {
       submissionId: raw.submission_id as string,
       name: name!, phone: phone!, ...(email ? { email } : {}), message: context,
-      ...(propertyId && !launch ? { propertyId: propertyId as string } : {}),
+      ...(launch && launchCrmId
+        ? { propertyInterest: { id: launchCrmId, reference: `${launchName} (${launch.reference})`, url: `https://imoveishop.com.br/imoveis/${launch.slug}` } }
+        : propertyId ? { propertyId: propertyId as string } : {}),
       channel, consent: true, consentTextVersion: consentVersion!,
       ...(tracking.campaign ? { campaign: tracking.campaign } : {}),
       honeypot: typeof raw.website === "string" ? raw.website : "invalid",

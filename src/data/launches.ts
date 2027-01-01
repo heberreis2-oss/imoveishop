@@ -152,3 +152,22 @@ export const launches: Property[] = [
     availability: "Disponível", featured: false, createdAt: "2027-01-01", updatedAt: "2027-01-01",
   },
 ];
+
+// UUID estável de cada lançamento para o CRM: o canal "property-contact" exige
+// property_id UUID e é ele que faz o lead entrar identificado (referência no
+// resumo do CRM e no alerta do Telegram), igual aos imóveis prontos.
+// Não reutilizar nem trocar estes UUIDs; lançamento novo ganha um UUID novo.
+export const launchCrmPropertyIds: Record<string, string> = {
+  "be-dumont": "d2103f49-02c3-41a2-9335-ea5453491e8b",
+  "be-garden-kaa-square": "5c5b7e94-2320-4c2a-9f75-c45a3b497e34",
+  "be-sao-paulo": "2903daca-330a-46f9-b9a8-3617f0dc1677",
+  "be-bonifacio": "853f00e3-ad6c-4438-8554-491d55e652b2",
+  "melbourne-iii": "e96b35e5-99d0-4abd-8b52-a0d83bb98f01",
+  "plenitta-mirante-do-bosque": "591448d2-b30e-4b95-987b-f1b2de4a4c0f",
+  "comari": "885baad3-000c-4e3f-87b2-bfaecdd204d1",
+  "plenitta-parque-do-inga": "cfbbfa1c-775d-46dc-a939-ddd5da49de9a",
+  "soladio-italia-i": "31370f5b-b5a1-493d-987e-4e5ba2b262f4",
+  "rouget-village": "d8da5f6a-b2de-4c07-8661-8e86174e8a40",
+  "soladio-italia-ii": "5d60ad49-8bc9-4ef1-9d99-d06060c67874",
+  "vila-bosque": "65ddb811-a187-485d-912b-10e760a6c6ca",
+};

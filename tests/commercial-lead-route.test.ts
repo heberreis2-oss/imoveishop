@@ -104,8 +104,12 @@ test("lançamento em código (id sem UUID) chega ao CRM e à notificação ident
     page_path: "/imoveis/be-dumont",
   })));
   assert.equal(response.status, 201);
-  assert.equal(captured[0].source.channel, "general-contact");
-  assert.equal(captured[0].interest.property_id, null);
+  // Mesmo canal dos imóveis prontos, com UUID estável e referência
+  // identificada: é ela que entra no resumo do CRM e no alerta do Telegram.
+  assert.equal(captured[0].source.channel, "property-contact");
+  assert.match(captured[0].interest.property_id ?? "", /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu);
+  assert.equal(captured[0].interest.property_reference, "BE Dumont (BE-DUMONT)");
+  assert.equal(captured[0].interest.property_url, "https://imoveishop.com.br/imoveis/be-dumont");
   assert.match(captured[0].interest.message ?? "", /Empreendimento: BE Dumont/u);
   assert.match(captured[0].interest.message ?? "", /Referência: BE-DUMONT/u);
   assert.match(captured[0].interest.message ?? "", /Página: \/imoveis\/be-dumont/u);
@@ -117,6 +121,7 @@ test("lançamento em código (id sem UUID) chega ao CRM e à notificação ident
   });
   assert.equal(await dispatch(), 1);
   assert.equal(delivered[0].purpose, "Conhecer um lançamento");
+  assert.equal(delivered[0].propertyReference, "BE Dumont (BE-DUMONT)");
 });
 
 test("rejeita id de lançamento desconhecido ou página divergente", async () => {
