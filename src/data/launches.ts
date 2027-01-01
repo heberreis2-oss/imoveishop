@@ -45,9 +45,9 @@ export const launches: Property[] = [
   {
     id: "lanc-be-bonifacio", slug: "be-bonifacio", reference: "BE-BONIFACIO", category: "Lançamentos", type: "Studio",
     title: "BE Bonifácio — studios e studios duplos na Praça José de Bonifácio",
-    description: "Studios de 33,34 a 34,52 m² e studios duplos de 67,15 a 68,04 m² na Praça José de Bonifácio, 120, Zona 04. Empreendimento da BE — A Moradia do Futuro, com lazer completo e áreas compartilhadas. Obra 39% concluída, com previsão de entrega em julho de 2028. Incorporação registrada sob o nº 313504. Valores a partir de, conforme tabela atualizada em 01/12/2026; disponibilidade e condições confirmadas no atendimento.",
+    description: "Studios de 33,34 a 34,52 m² e studios duplos de 67,15 a 68,04 m² na Praça José de Bonifácio, 120, Zona 01. Empreendimento da BE — A Moradia do Futuro, com lazer completo e áreas compartilhadas. Obra 39% concluída, com previsão de entrega em julho de 2028. Incorporação registrada sob o nº 313504. Valores a partir de, conforme tabela atualizada em 01/12/2026; disponibilidade e condições confirmadas no atendimento.",
     price: 399000, priceLabel: "A partir de R$ 399.000",
-    city: "Maringá", neighborhood: "Zona 04", bedrooms: 1, parkingSpaces: 1,
+    city: "Maringá", neighborhood: "Zona 01", bedrooms: 1, parkingSpaces: 1,
     privateArea: 33.34, area: "33,34 a 68,04 m²", stage: "Em obras",
     features: ["Studios e studios duplos", "1 a 2 dormitórios", "1 vaga"], infrastructure: leisure,
     photos: ["/lancamentos/be-bonifacio/1.webp"],
