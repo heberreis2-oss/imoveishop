@@ -1,4 +1,4 @@
-export type PropertyCategory = "Lançamentos" | "Imóveis na planta" | "Imóveis de terceiros" | "Terrenos" | "Investimentos imobiliários";
+export type PropertyCategory = "Lançamentos" | "Imóveis na planta" | "Imóveis prontos" | "Imóveis de terceiros" | "Terrenos" | "Investimentos imobiliários";
 export type PropertyStage = "Lançamento" | "Em obras" | "Pronto" | "Terreno";
 export type PropertyExternalMedia = { url:string; title?:string; type:"video"|"virtual_tour" };
 
