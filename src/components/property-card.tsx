@@ -7,7 +7,7 @@ export function PropertyCard({ property, wide = false }: { property: Property; w
     <article className={`property-card ${wide ? "property-card-wide" : ""}`}>
       <div className="property-image">
         <Image src={property.photos[0]??"/images/property-placeholder.svg"} alt={`Imagem de ${property.title}`} fill sizes={wide ? "(max-width: 800px) 100vw, 50vw" : "(max-width: 800px) 100vw, 33vw"} />
-        <span className="demo-badge">Demonstração fictícia</span>
+        {property.isDemo && <span className="demo-badge">Demonstração fictícia</span>}
         <span className="category-badge">{property.category}</span>
       </div>
       <div className="property-content">
