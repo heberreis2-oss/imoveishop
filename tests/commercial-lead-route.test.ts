@@ -96,6 +96,43 @@ test("fluxo completo chega à notificação simulada com os campos compatíveis"
   assert.equal(outbox.snapshot()[0].state, "delivered");
 });
 
+test("lançamento em código (id sem UUID) chega ao CRM e à notificação identificado", async () => {
+  const { route, crm, captured, outbox, notificationLogger } = fullFlow();
+  const response = await route(request(payload({
+    purpose: "launch",
+    property_id: "lanc-be-dumont",
+    page_path: "/imoveis/be-dumont",
+  })));
+  assert.equal(response.status, 201);
+  assert.equal(captured[0].source.channel, "general-contact");
+  assert.equal(captured[0].interest.property_id, null);
+  assert.match(captured[0].interest.message ?? "", /Empreendimento: BE Dumont/u);
+  assert.match(captured[0].interest.message ?? "", /Referência: BE-DUMONT/u);
+  assert.match(captured[0].interest.message ?? "", /Página: \/imoveis\/be-dumont/u);
+  assert.deepEqual(crm.snapshot(), { leads: 1, history: 0, notifications: 1, idempotency: 1 });
+  const delivered: LeadNotificationPayload[] = [];
+  const dispatch = createNotificationDispatcher({
+    outbox, logger: notificationLogger, now: () => NOW,
+    sender: { send: async (notification) => { delivered.push(notification); } }
+  });
+  assert.equal(await dispatch(), 1);
+  assert.equal(delivered[0].purpose, "Conhecer um lançamento");
+});
+
+test("rejeita id de lançamento desconhecido ou página divergente", async () => {
+  const { route, crm } = fullFlow();
+  const unknown = await route(request(payload({
+    purpose: "launch", property_id: "lanc-inexistente", page_path: "/imoveis/be-dumont",
+  })));
+  assert.equal(unknown.status, 400);
+  assert.equal((await unknown.json()).fields.property_id, "Imóvel de interesse inválido.");
+  const mismatched = await route(request(payload({
+    purpose: "launch", property_id: "lanc-be-dumont", page_path: "/imoveis/be-bonifacio",
+  })));
+  assert.equal(mismatched.status, 400);
+  assert.deepEqual(crm.snapshot(), { leads: 0, history: 0, notifications: 0, idempotency: 0 });
+});
+
 test("reenvio concorrente usa a mesma chave e não duplica lead nem notificação", async () => {
   const { route, crm, outbox } = fullFlow();
   const [first, second] = await Promise.all([route(request(payload())), route(request(payload()))]);
