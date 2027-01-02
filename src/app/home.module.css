@@ -175,3 +175,7 @@
   .marqueeTrack{animation:none}
   .builderLogo{transition:none}
 }
+
+/* Fileira de lançamentos abaixo dos imóveis prontos */
+.launches{margin-bottom:72px}
+@media(max-width:760px){.launches{margin-bottom:64px}}

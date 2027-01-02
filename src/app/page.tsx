@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { PropertyCard } from "@/components/property-card";
 import { SearchBox } from "@/components/search-box";
 import { SiteFooter } from "@/components/site-footer";
+import { HomeLaunchesCarousel } from "@/components/home-launches-carousel";
 import { HomeVideoCards, type HomeVideoCard } from "@/components/home-video-cards";
 import { getPublicHomeVideos } from "@/lib/home-videos";
 import { propertyRepository } from "@/lib/property-repository";
@@ -159,6 +160,16 @@ export default async function HomePage() {
               <p className={styles.propertiesEmpty}>Nenhum imóvel publicado no momento.</p>
             )}
           </section>
+
+          {launches.length > 0 ? (
+            <section className={styles.launches} id="lancamentos" aria-labelledby="launches-title">
+              <div className={styles.sectionTitle}>
+                <h2 id="launches-title">Lançamentos</h2>
+                <Link href="/lancamentos">Ver todos</Link>
+              </div>
+              <HomeLaunchesCarousel items={launches} />
+            </section>
+          ) : null}
 
           <section className={styles.editorial} id="sobre" aria-label="Atendimento Heber Reis">
             <HomeVideoCards cards={institutionalCards} />

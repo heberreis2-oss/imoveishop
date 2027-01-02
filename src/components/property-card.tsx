@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Bath, BedDouble, MapPin, Ruler } from "lucide-react";
 import type { Property } from "@/data/properties";
 
-export function PropertyCard({ property, wide = false }: { property: Property; wide?: boolean }) {
+export function PropertyCard({ property, wide = false, showBuilder = false }: { property: Property; wide?: boolean; showBuilder?: boolean }) {
   return (
     <article className={`property-card ${wide ? "property-card-wide" : ""}`}>
       <div className="property-image">
@@ -12,6 +12,7 @@ export function PropertyCard({ property, wide = false }: { property: Property; w
       </div>
       <div className="property-content">
         <p className="property-location"><MapPin size={15} />{property.neighborhood} · {property.city}</p>
+        {showBuilder && property.builder ? <p className="property-builder">{property.builder}</p> : null}
         <h3>{property.title}</h3>
         <div className="property-meta">
           {property.bedrooms && <span><BedDouble size={17} />{property.bedrooms} dormitórios</span>}

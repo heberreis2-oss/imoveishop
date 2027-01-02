@@ -1,0 +1,38 @@
+.carousel{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.cardLink{flex:0 0 calc((100% - 42px)/4);display:block;color:inherit;text-decoration:none;scroll-snap-align:start}
+.cardLink:focus-visible{outline:3px solid #c9a66b;outline-offset:3px}
+.cardLink :global(.property-card){height:100%;min-width:0;background:#fff;color:#2d3740;box-shadow:0 2px 10px rgba(49,43,33,.05);transform:none}
+.cardLink :global(.property-image){aspect-ratio:1.18}
+.cardLink :global(.property-content){padding:17px 15px 15px}
+.cardLink :global(.property-location){margin-bottom:7px;font-size:.58rem}
+.cardLink :global(.property-builder){margin:0 0 5px;color:#9a763c;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cardLink :global(.property-card h3){min-height:42px;font-family:var(--font-sans);font-size:.9rem;font-weight:700;line-height:1.25}
+.cardLink :global(.property-meta){display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;padding:13px 0;font-size:.6rem}
+.cardLink :global(.property-meta span){min-width:0}
+.cardLink :global(.property-meta svg){width:13px}
+.cardLink :global(.property-footer){align-items:center;padding-top:13px}
+.cardLink :global(.property-footer strong){color:#b48a3e;font-size:.73rem}
+.cardLink :global(.property-footer span){font-size:.5rem}
+.cardLink :global(.demo-badge){left:8px;top:8px;padding:5px 7px;font-size:.47rem}
+.cardLink :global(.category-badge){right:8px;top:8px;padding:5px 7px;font-size:.47rem}
+.arrow{position:absolute;z-index:2;top:38%;display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(6,41,31,.16);border-radius:50%;background:#fff;color:#06291f;box-shadow:0 8px 22px rgba(49,43,33,.18);cursor:pointer;transition:background .2s,color .2s}
+.arrow:hover{background:#06291f;color:#f5f1e8}
+.arrow:focus-visible{outline:3px solid #c9a66b;outline-offset:3px}
+.arrow svg{width:22px;height:22px}
+.arrowLeft{left:-23px}
+.arrowRight{right:-23px}
+@media(max-width:1100px){
+  .cardLink{flex-basis:calc((100% - 28px)/3)}
+}
+@media(max-width:760px){
+  .arrow{display:none}
+  .track{gap:12px;padding-bottom:10px}
+  .cardLink{flex-basis:82%}
+  .cardLink :global(.property-image){aspect-ratio:1.3}
+}
+@media(prefers-reduced-motion:reduce){
+  .track{scroll-behavior:auto}
+  .arrow{transition:none}
+}
