@@ -3,6 +3,12 @@ import type { Property } from "@/data/properties";
 // Lançamentos cadastrados a partir das tabelas da DWV (conferidas em 2027-01-01).
 // Preços são "a partir de" (menor unidade disponível na tabela) e devem ser
 // atualizados quando a tabela mudar. Fotos: galerias do DWV.
+//
+// O painel admin (aba Lançamentos) guarda ajustes do Heber numa camada por
+// cima deste cadastro (site_settings.launch_overrides): ocultar, nome,
+// descrição, construtora e preço. Conferência diária DWV: se um lançamento
+// tiver preço manual nessa camada, NÃO sobrescrever — apenas reportar a
+// divergência ao Heber. Ver src/lib/launch-overrides.ts.
 const leisure = ["Academia","Área gourmet","Bar","Bicicletário","Coworking","Delivery room","Espaço de descompressão","Horta coletiva","Lavanderia compartilhada","Pet wash","Piscina","Rent room","Rooftop","Skybar","Solarium"];
 
 export const launches: Property[] = [

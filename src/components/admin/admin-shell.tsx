@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Building2, ChevronLeft, ExternalLink, Home, LogOut, Menu, Settings, Video, X } from "lucide-react";
+import { Building2, ChevronLeft, ExternalLink, HardHat, Home, LogOut, Menu, Settings, Video, X } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
 
 const navigation = [
   { href: "/admin", label: "Visão geral", icon: Home, available: true },
   { href: "/admin/imoveis", label: "Meus imóveis", icon: Building2, available: true },
+  { href: "/admin/lancamentos", label: "Lançamentos", icon: HardHat, available: true },
   { href: "/admin/videos-home", label: "Vídeos da página inicial", icon: Video, available: true },
   { href: "/admin/configuracoes", label: "Configurações", icon: Settings, available: true },
 ];
