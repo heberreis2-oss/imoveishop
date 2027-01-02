@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ChevronDown, Search, Sparkles } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent } from "react";
 import { CurrencyInput, validateCurrencyRange } from "@/components/currency-input";
@@ -24,6 +23,5 @@ export function SearchBox({ cities = [...BASE_CITY_OPTIONS], types = [...PROPERT
     <CurrencyInput name="maxPrice" label="Valor máximo" />
     {field("Localização", "city", cities, "Todas as cidades")}
     <button type="submit"><Search size={19} />Buscar imóveis</button>
-    <Link className="launch-search-link" href="/lancamentos"><Sparkles />Lançamentos</Link>
   </form>;
 }
