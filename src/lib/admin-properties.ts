@@ -138,3 +138,23 @@ export async function archiveManualProperty(id: string) {
   const { error } = await supabase.from("properties").update({ publication_status: "archived", published_at: null }).eq("id", id);
   if (error) throw new Error("Não foi possível arquivar o imóvel.");
 }
+
+export async function deleteManualProperty(id: string) {
+  await requireAdmin();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Imóvel não encontrado.");
+  const supabase = await createServerAuthClient();
+  const { data: source, error: sourceError } = await supabase.from("properties").select("id,data_sources!properties_primary_source_id_fkey(code)").eq("id", id).maybeSingle();
+  if (sourceError || !source) throw new Error("Imóvel não encontrado.");
+  const relation = source.data_sources as unknown as { code?: string } | null;
+  if (relation?.code !== "manual") throw new Error("Imóveis importados não podem ser excluídos por este módulo.");
+  const { data: media, error: mediaError } = await supabase.from("property_media").select("storage_bucket,storage_path").eq("property_id", id);
+  if (mediaError) throw new Error("Não foi possível listar as fotos do imóvel; nada foi excluído.");
+  const byBucket = new Map<string, string[]>();
+  for (const item of media ?? []) byBucket.set(item.storage_bucket, [...(byBucket.get(item.storage_bucket) ?? []), item.storage_path]);
+  for (const [bucket, paths] of byBucket) {
+    const { error: storageError } = await supabase.storage.from(bucket).remove(paths);
+    if (storageError) throw new Error("As fotos não foram removidas; o imóvel foi preservado.");
+  }
+  const { data: deleted, error } = await supabase.from("properties").delete().eq("id", id).select("id");
+  if (error || !deleted?.length) throw new Error("Não foi possível excluir o imóvel.");
+}

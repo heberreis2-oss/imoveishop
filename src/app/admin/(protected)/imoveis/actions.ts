@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { archiveManualProperty, saveManualProperty, type PropertyFormData } from "@/lib/admin-properties";
+import { redirect } from "next/navigation";
+import { archiveManualProperty, deleteManualProperty, saveManualProperty, type PropertyFormData } from "@/lib/admin-properties";
 import { parseCoordinate } from "@/lib/geocoding";
 import { revalidatePublicPropertyPages } from "@/lib/property-cache-invalidation";
 import { normalizePropertySlug } from "@/lib/property-identifiers";
@@ -80,4 +81,13 @@ export async function archivePropertyAction(_: PropertyActionState, form: FormDa
   const id = text(form,"id");
   try { await archiveManualProperty(id); revalidatePath("/admin"); revalidatePath("/admin/imoveis"); revalidatePublicPropertyPages(revalidatePath); return { ok:true, message:"Imóvel arquivado." }; }
   catch { return { ok:false, message:"Não foi possível arquivar o imóvel." }; }
+}
+
+export async function deletePropertyAction(_: PropertyActionState, form: FormData): Promise<PropertyActionState> {
+  const id = text(form,"id");
+  try { await deleteManualProperty(id); }
+  catch (error) { return { ok:false, message: error instanceof Error ? error.message : "Não foi possível excluir o imóvel." }; }
+  revalidatePath("/admin"); revalidatePath("/admin/imoveis"); revalidatePublicPropertyPages(revalidatePath);
+  if (text(form,"redirect")==="1") redirect("/admin/imoveis");
+  return { ok:true, message:"Imóvel excluído definitivamente." };
 }
