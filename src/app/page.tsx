@@ -85,13 +85,13 @@ export default async function HomePage() {
         <div className="shell">
           {spotlight ? (
             <article className={styles.spotlight}>
-              <div className={styles.spotlightImage}>
+              <Link className={styles.spotlightImage} href={`/imoveis/${spotlight.slug}`} aria-label={`Ver detalhes de ${spotlight.title}`}>
                 <Image src={spotlight.photos[0] ?? editorialHighlights[0].src} alt={`Imagem de ${spotlight.title}${spotlight.isDemo ? ", demonstração fictícia" : ""}`} fill sizes="(max-width: 760px) 100vw, 68vw" />
                 {spotlight.isDemo && <span>Demonstração fictícia</span>}
-              </div>
+              </Link>
               <div className={styles.spotlightCard}>
                 <p className={styles.eyebrow}>Imóvel em destaque</p>
-                <h2>{spotlight.title}</h2>
+                <h2><Link className={styles.spotlightTitleLink} href={`/imoveis/${spotlight.slug}`}>{spotlight.title}</Link></h2>
                 <p>{spotlight.description}</p>
                 <strong>{spotlight.priceLabel}</strong>
                 <ul>

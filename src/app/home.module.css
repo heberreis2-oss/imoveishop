@@ -35,7 +35,8 @@
 
 .mainContent{padding:150px 0 40px;background:var(--ivory)}
 .spotlight{position:relative;width:min(100%,1120px);min-height:520px;margin:0 auto 145px}
-.spotlightImage{position:relative;width:72%;min-height:520px;overflow:hidden}
+.spotlightImage{position:relative;display:block;width:72%;min-height:520px;overflow:hidden;cursor:pointer}
+.spotlightTitleLink{color:inherit;text-decoration:none}
 .spotlightImage img{object-fit:cover}
 .spotlightImage>span{position:absolute;z-index:1;left:18px;top:18px;padding:7px 10px;background:var(--forest);color:#fff;font-size:.55rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .spotlightCard{position:absolute;z-index:2;right:0;top:50%;width:40%;padding:38px 34px;transform:translateY(-50%);background:#fff;box-shadow:0 16px 38px rgba(44,38,28,.13)}
